@@ -1,0 +1,68 @@
+name: Demanda de área
+description: Pedido de melhoria, relatório, automação ou integração vindo de uma área da empresa
+title: "[Demanda] "
+labels: ["demanda"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área solicitante
+      options:
+        - Comercial
+        - Financeiro
+        - Logística
+        - Marketing
+        - Produção
+        - RH
+        - TI
+        - Outra
+    validations:
+      required: true
+
+  - type: input
+    id: solicitante
+    attributes:
+      label: Quem pediu
+      placeholder: Nome da pessoa que fez o pedido
+    validations:
+      required: true
+
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: Qual a necessidade?
+      description: O problema que a área quer resolver, não a solução.
+      placeholder: "Ex.: o comercial precisa saber quais clientes não compram há mais de 90 dias."
+    validations:
+      required: true
+
+  - type: textarea
+    id: hoje
+    attributes:
+      label: Como é feito hoje?
+      placeholder: "Ex.: alguém exporta do Sankhya toda segunda e monta no Excel."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: sistemas
+    attributes:
+      label: Sistemas envolvidos
+      multiple: true
+      options:
+        - Sankhya
+        - HubSpot
+        - n8n
+        - Blip / WhatsApp
+        - Banco de dados
+        - Outro
+    validations:
+      required: false
+
+  - type: input
+    id: prazo
+    attributes:
+      label: Prazo desejado
+      placeholder: "Ex.: até o fechamento do mês"
+    validations:
+      required: false
